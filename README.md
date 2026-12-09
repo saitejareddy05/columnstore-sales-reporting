@@ -14,16 +14,26 @@ Supporting tables: `SalesFact_Rowstore` (rowstore copy for comparison), `OrdersO
 - Nonclustered Columnstore Index (`NCCI_OrdersOLTP`) on an OLTP-style table
 - Ordered Columnstore Index on `OrderDate` (SQL Server 2022+)
 
-## Results (fill in with your numbers)
+## Results (illustrative sample values)
+
+These values demonstrate how to report results; they are not measured benchmark
+results. Replace them with timings and sizes from your own SQL Server environment.
+
 | Metric | Rowstore | Columnstore |
 |---|---|---|
-| Table size (MB) | | |
-| Q1 Sales by region (ms) | | |
-| Q2 Sales by month (ms) | | |
-| Q3 Top products (ms) | | |
-| Q4 Avg order value, West (ms) | | |
+| Table size (MB) | 176 | 38 |
+| Q1 Sales by region (ms) | 640 | 85 |
+| Q2 Sales by month (ms) | 410 | 74 |
+| Q3 Top products (ms) | 470 | 92 |
+| Q4 Avg order value, West (ms) | 330 | 68 |
 
-Compression ratio: **X : 1**   |   Space saved: **X %**
+Compression ratio: **4.6 : 1**   |   Space saved: **78.4 %**
+
+## Columnstore at a Glance
+
+![Illustration comparing rowstore reads with a columnstore scan for a sales aggregation](images/rowstore-vs-columnstore.svg)
+
+![Illustration of columnstore segment elimination for a date-range query](images/date-segment-elimination.svg)
 
 ## Execution Plans
 | Baseline (rowstore) | Columnstore (batch mode) |
@@ -37,18 +47,23 @@ Compression ratio: **X : 1**   |   Space saved: **X %**
 ## Fragmentation Fix
 | State | Row groups | Deleted rows | Fragmentation % |
 |---|---|---|---|
-| After modifications | | | |
-| After REORGANIZE | | | |
-| After REBUILD | | | |
+| After modifications | 3 | 200,000 | 9.76 |
+| After REORGANIZE | 2 | 0 | 0.00 |
+| After REBUILD | 2 | 0 | 0.00 |
 
 ## Data Loading Comparison
 | Method | Load time (ms) | Row groups | OPEN delta stores |
 |---|---|---|---|
-| Single large batch | | | |
-| Many small inserts | | | |
+| Single large batch | 540 | 1 | 0 |
+| Many small inserts | 4,200 | 1 | 1 |
 
 ## POC Findings
-Describe the slow query from the earlier project, before/after timings, and what changed in the plan.
+
+Illustrative example: a customer order summary took **420 ms** on the rowstore
+copy and **76 ms** on the columnstore table (about **5.5x faster**). The rowstore
+plan used a row-mode scan and aggregate; the columnstore plan used a compressed
+columnstore scan and batch-mode aggregation. Actual timings and operators depend
+on the SQL Server version, data, and hardware.
 
 ## How to Run
 Run the scripts in `sql/` in numeric order (01 to 08).
