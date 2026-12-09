@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Baseline rowstore execution plan</title>
+  <desc id="desc">Illustrative SQL Server rowstore plan for grouping sales by region.</desc>
+  <rect width="1200" height="760" fill="#f7f9fc"/>
+  <rect x="24" y="24" width="1152" height="96" rx="16" fill="#243b53"/>
+  <text x="54" y="66" fill="#fff" font-size="29" font-weight="700">Baseline Execution Plan</text>
+  <text x="54" y="101" fill="#bcd1e4" font-size="18">SalesFact · Rowstore · Illustrative plan</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="18" text-anchor="middle">
+    <rect x="470" y="160" width="260" height="70" rx="12" fill="#fff" stroke="#93a8bb" stroke-width="3"/>
+    <text x="600" y="190" fill="#243b53" font-weight="700">Clustered Index Scan</text>
+    <text x="600" y="214" fill="#5d7184">SalesFact</text>
+    <path d="M600 230V278" stroke="#8aa0b5" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="470" y="278" width="260" height="70" rx="12" fill="#fff" stroke="#93a8bb" stroke-width="3"/>
+    <text x="600" y="308" fill="#243b53" font-weight="700">Parallelism</text>
+    <text x="600" y="332" fill="#5d7184">Distribute / Repartition</text>
+    <path d="M600 348V396" stroke="#8aa0b5" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="470" y="396" width="260" height="70" rx="12" fill="#fff" stroke="#93a8bb" stroke-width="3"/>
+    <text x="600" y="426" fill="#243b53" font-weight="700">Hash Match</text>
+    <text x="600" y="450" fill="#5d7184">Partial / Final Aggregate</text>
+    <path d="M600 466V514" stroke="#8aa0b5" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="470" y="514" width="260" height="70" rx="12" fill="#fff" stroke="#93a8bb" stroke-width="3"/>
+    <text x="600" y="544" fill="#243b53" font-weight="700">Stream Aggregate</text>
+    <text x="600" y="568" fill="#5d7184">Group By Region</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8aa0b5"/>
+    </marker>
+  </defs>
+  <rect x="66" y="626" width="1068" height="82" rx="12" fill="#edf2f7" stroke="#d1dbe5"/>
+  <text x="92" y="656" font-family="Arial" font-size="17" fill="#52677b" font-weight="700">Expected characteristic</text>
+  <text x="92" y="688" font-family="Arial" font-size="19" fill="#243b53">Row-mode operators read the heap-like rowstore layout and aggregate after distributing work.</text>
+</svg>

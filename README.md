@@ -38,11 +38,7 @@ Compression ratio: **4.6 : 1**   |   Space saved: **78.4 %**
 ## Execution Plans
 | Baseline (rowstore) | Columnstore (batch mode) |
 |---|---|
-| ![Baseline](screenshots/01_baseline_plan.png) | ![Columnstore](screenshots/02_columnstore_plan.png) |
-
-![Segment elimination](screenshots/03_segment_elimination.png)
-![Row groups](screenshots/04_row_groups.png)
-![Fragmentation before/after](screenshots/05_fragmentation_fix.png)
+| ![Baseline rowstore execution plan](screenshots/baseline_execution_plan.png) | ![Columnstore batch-mode execution plan](screenshots/columnstore_execution_plan.png) |
 
 ## Fragmentation Fix
 | State | Row groups | Deleted rows | Fragmentation % |
