@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title description">
+  <title id="title">Columnstore date segment elimination</title>
+  <desc id="description">A date filter for January 2023 is compared with the minimum and maximum dates in three illustrative row groups. The group whose range overlaps the filter is scanned; groups outside the range are skipped.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" x2="1">
+      <stop offset="0" stop-color="#142d4e"/>
+      <stop offset="1" stop-color="#245b7a"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+  <rect width="1100" height="500" rx="24" fill="#f3f7fb"/>
+  <rect x="24" y="24" width="1052" height="102" rx="18" fill="url(#header)"/>
+  <text x="54" y="66" fill="#fff" font-size="27" font-weight="700">Date filters can skip irrelevant row groups</text>
+  <text x="54" y="101" fill="#d9e8f4" font-size="17">Each segment stores minimum and maximum values for its columns</text>
+
+  <rect x="44" y="151" width="1012" height="74" rx="14" fill="#fff" stroke="#d6e0e9" stroke-width="2"/>
+  <text x="68" y="181" fill="#52677b" font-size="14" font-weight="700">QUERY FILTER</text>
+  <text x="68" y="205" fill="#253b52" font-size="19" font-weight="700">OrderDate from 2023-01-01 up to (but not including) 2023-02-01</text>
+
+  <text x="68" y="265" fill="#52677b" font-size="14" font-weight="700">ILLUSTRATIVE ROW GROUP DATE RANGES</text>
+  <g>
+    <rect x="44" y="281" width="1012" height="52" rx="10" fill="#fff" stroke="#d6e0e9"/>
+    <rect x="44" y="281" width="170" height="52" rx="10" fill="#edf1f5"/>
+    <text x="66" y="313" fill="#42576b" font-size="16" font-weight="700">Row group 1</text>
+    <text x="244" y="313" fill="#42576b" font-size="16">Min 2022-01-01</text>
+    <text x="492" y="313" fill="#42576b" font-size="16">Max 2022-12-31</text>
+    <rect x="844" y="291" width="190" height="32" rx="16" fill="#e9eef3"/>
+    <text x="939" y="312" text-anchor="middle" fill="#62758a" font-size="14" font-weight="700">SKIP · no overlap</text>
+
+    <rect x="44" y="343" width="1012" height="52" rx="10" fill="#fff" stroke="#98d5c8" stroke-width="2"/>
+    <rect x="44" y="343" width="170" height="52" rx="10" fill="#dff3ef"/>
+    <text x="66" y="375" fill="#14685f" font-size="16" font-weight="700">Row group 2</text>
+    <text x="244" y="375" fill="#42576b" font-size="16">Min 2023-01-01</text>
+    <text x="492" y="375" fill="#42576b" font-size="16">Max 2023-12-31</text>
+    <rect x="844" y="353" width="190" height="32" rx="16" fill="#c9eee5"/>
+    <text x="939" y="374" text-anchor="middle" fill="#14685f" font-size="14" font-weight="700">SCAN · overlaps</text>
+
+    <rect x="44" y="405" width="1012" height="52" rx="10" fill="#fff" stroke="#d6e0e9"/>
+    <rect x="44" y="405" width="170" height="52" rx="10" fill="#edf1f5"/>
+    <text x="66" y="437" fill="#42576b" font-size="16" font-weight="700">Row group 3</text>
+    <text x="244" y="437" fill="#42576b" font-size="16">Min 2024-01-01</text>
+    <text x="492" y="437" fill="#42576b" font-size="16">Max 2024-12-31</text>
+    <rect x="844" y="415" width="190" height="32" rx="16" fill="#e9eef3"/>
+    <text x="939" y="436" text-anchor="middle" fill="#62758a" font-size="14" font-weight="700">SKIP · no overlap</text>
+  </g>
+  <text x="44" y="482" fill="#62758a" font-size="13">Illustrative boundaries only; actual row-group ranges depend on data order and loading.</text>
+</svg>

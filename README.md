@@ -29,6 +29,12 @@ results. Replace them with timings and sizes from your own SQL Server environmen
 
 Compression ratio: **4.6 : 1**   |   Space saved: **78.4 %**
 
+## Columnstore at a Glance
+
+![Illustration comparing rowstore reads with a columnstore scan for a sales aggregation](images/rowstore-vs-columnstore.svg)
+
+![Illustration of columnstore segment elimination for a date-range query](images/date-segment-elimination.svg)
+
 ## Execution Plans
 | Baseline (rowstore) | Columnstore (batch mode) |
 |---|---|
